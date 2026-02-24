@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HENNESSY VIBE CHECK — Pick Your Night</title>
+<meta property="og:title" content="HENNESSY VIBE CHECK">
+<meta property="og:description" content="What's your Henny vibe tonight? Berry, Rita, or Tea? Play to find out. 21+ only.">
+<meta property="og:type" content="website">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+:root {
+  --berry:#c0185a; --berry-bright:#ff4d94; --berry-glow:#ff91c1; --berry-dark:#6b0030;
+  --rita:#0e7a3c; --rita-bright:#2ecc71; --rita-glow:#7fffc4; --rita-dark:#054020;
+  --tea:#b05a00; --tea-bright:#f08030; --tea-glow:#ffd080; --tea-dark:#5a2d00;
+  --gold:#c9a84c; --gold-light:#f0d080; --gold-dark:#7a5f1a;
+  --black:#08060a; --cream:#f5e6c8; --white:#fff8ee;
+  --pixel:'Press Start 2P',monospace;
+  --serif:'Playfair Display',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--pixel)}
+#game-shell{width:390px;height:844px;max-height:100vh;max-width:100vw;position:relative;overflow:hidden;background:var(--black);border-left:2px solid var(--gold-dark);border-right:2px solid var(--gold-dark)}
+#game-shell::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.07) 3px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:100}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transition:opacity 0.4s ease}
+.scene.active{opacity:1;pointer-events:all}
+
+/* AGE GATE */
+#scene-age{background:linear-gradient(180deg,#120a04 0%,#08060a 100%);justify-content:center}
+.age-content{display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px 30px;text-align:center}
+.henny-crest{font-size:48px;filter:drop-shadow(0 0 20px rgba(201,168,76,0.5))}
+.age-brand{font-family:var(--serif);font-size:28px;font-weight:900;color:var(--gold);letter-spacing:6px;text-shadow:0 0 30px rgba(201,168,76,0.4)}
+.age-brand-sub{font-size:7px;color:var(--gold-dark);letter-spacing:4px;margin-top:6px}
+.age-divider{width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dark),transparent)}
+.age-q{font-size:9px;color:var(--cream);line-height:2}
+.age-btns{display:flex;gap:20px}
+.age-btn{font-family:var(--pixel);font-size:10px;padding:14px 32px;background:transparent;border:2px solid var(--gold);color:var(--gold);cursor:pointer;letter-spacing:2px;transition:all 0.12s}
+.age-btn:hover,.age-btn:active{background:var(--gold);color:var(--black)}
+.age-legal{font-size:5px;color:var(--gold-dark);line-height:2;max-width:280px}
+
+/* INTRO */
+#scene-intro{justify-content:center}
+.intro-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(201,168,76,0.08) 0%,transparent 60%),linear-gradient(180deg,#08060a 0%,#120a04 50%,#08060a 100%)}
+.intro-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:18px;padding:50px 30px;text-align:center}
+.intro-title{font-family:var(--serif);font-size:32px;font-weight:900;font-style:italic;color:var(--gold);text-shadow:0 0 40px rgba(201,168,76,0.6),3px 3px 0 rgba(100,70,0,0.5);line-height:1.1;animation:pulseGold 2s ease-in-out infinite}
+@keyframes pulseGold{0%,100%{text-shadow:0 0 20px rgba(201,168,76,0.5)}50%{text-shadow:0 0 40px rgba(201,168,76,1),0 0 80px rgba(201,168,76,0.3)}}
+.intro-sub{font-size:7px;color:var(--gold-dark);letter-spacing:3px;line-height:2}
+.flavor-preview{display:flex;gap:16px;margin:6px 0}
+.fp-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fp-icon{width:50px;height:50px;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(0,0,0,0.5)}
+.fp-item.berry .fp-icon{border-color:var(--berry-bright);box-shadow:0 0 10px var(--berry)}
+.fp-item.rita .fp-icon{border-color:var(--rita-bright);box-shadow:0 0 10px var(--rita)}
+.fp-item.tea .fp-icon{border-color:var(--tea-bright);box-shadow:0 0 10px var(--tea)}
+.fp-label{font-size:5px;letter-spacing:1px}
+.fp-item.berry .fp-label{color:var(--berry-bright)}
+.fp-item.rita .fp-label{color:var(--rita-bright)}
+.fp-item.tea .fp-label{color:var(--tea-bright)}
+.start-btn{font-family:var(--pixel);font-size:9px;padding:16px 40px;background:transparent;border:2px solid var(--gold);color:var(--gold);cursor:pointer;letter-spacing:2px;animation:pulseBorder 2s ease-in-out infinite;transition:all 0.12s}
+.start-btn:hover,.start-btn:active{background:var(--gold);color:var(--black)}
+@keyframes pulseBorder{0%,100%{box-shadow:0 0 8px rgba(201,168,76,0.3)}50%{box-shadow:0 0 24px rgba(201,168,76,0.7)}}
+@keyframes blink{50%{opacity:0}}
+
+/* SCENE HEADERS */
+.scene-header{position:absolute;top:0;left:0;right:0;padding:12px 16px 10px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(8,6,10,0.95) 80%,transparent);z-index:60}
+.scene-title{font-size:6px;color:var(--gold);letter-spacing:2px}
+.progress-dots{display:flex;gap:3px}
+.pdot{width:8px;height:8px;border:1px solid var(--gold-dark);background:transparent;transition:all 0.3s}
+.pdot.done{background:var(--gold);border-color:var(--gold)}
+
+/* CLOSET */
+.outfit-grid{position:absolute;bottom:172px;left:10px;right:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;z-index:20}
+.outfit-card{
+  border:2px solid rgba(255,182,255,0.3);
+  background:linear-gradient(135deg,rgba(30,0,50,0.88) 0%,rgba(60,0,80,0.92) 100%);
+  padding:10px 4px;cursor:pointer;transition:all 0.15s;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  aspect-ratio:1;justify-content:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 0 12px rgba(255,100,255,0.1);
+  position:relative;overflow:hidden
+}
+.outfit-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,200,255,0.05) 0%,transparent 60%);pointer-events:none}
+.outfit-card:hover,.outfit-card:active{border-color:rgba(255,150,255,0.8);background:linear-gradient(135deg,rgba(80,0,120,0.92) 0%,rgba(120,0,150,0.96) 100%);transform:scale(1.06) translateY(-2px);box-shadow:0 0 20px rgba(255,100,255,0.4),inset 0 1px 0 rgba(255,255,255,0.2)}
+.outfit-emoji{font-size:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5))}
+.outfit-label{font-size:4.5px;color:var(--cream);letter-spacing:0.5px;text-align:center;line-height:1.7}
+.outfit-vibe{font-size:4px;letter-spacing:0.5px;margin-top:1px}
+
+/* DIALOGUE */
+.dialogue-box{position:absolute;bottom:160px;left:16px;right:16px;background:rgba(10,6,20,0.96);border:2px solid var(--gold);padding:14px 14px 14px 78px;min-height:82px;display:flex;align-items:center;z-index:50;box-shadow:0 0 20px rgba(201,168,76,0.1)}
+.dialogue-avatar{position:absolute;left:-2px;bottom:0;width:76px;height:76px;border:2px solid var(--gold);background:var(--black);overflow:hidden}
+.dialogue-text{font-size:7.5px;color:var(--white);line-height:2;letter-spacing:0.5px}
+.dialogue-name{font-size:5.5px;color:var(--gold);margin-bottom:5px;letter-spacing:2px}
+.dialogue-tap{position:absolute;bottom:5px;right:10px;font-size:5px;color:var(--gold-dark);animation:blink 0.9s steps(1) infinite}
+.choices-area{position:absolute;bottom:0;left:0;right:0;padding:10px 14px 20px;display:flex;flex-direction:column;gap:7px;background:linear-gradient(0deg,rgba(8,6,10,1) 70%,transparent);z-index:50}
+.choice-btn{font-family:var(--pixel);font-size:7px;letter-spacing:0.5px;padding:12px 16px;background:rgba(20,14,30,0.9);border:2px solid var(--gold-dark);color:var(--cream);cursor:pointer;text-align:left;line-height:1.6;transition:all 0.12s;position:relative}
+.choice-btn::before{content:'▶  ';color:var(--gold-dark);font-size:6px}
+.choice-btn:hover,.choice-btn:active{border-color:var(--berry-bright);color:var(--white);transform:translateX(4px);background:rgba(40,0,60,0.95)}
+.choice-btn:hover::before,.choice-btn:active::before{color:var(--berry-bright)}
+
+/* PHONE */
+#scene-phone{background:#090912}
+.phone-frame{position:absolute;top:90px;left:50%;transform:translateX(-50%);width:310px;background:#111118;border:3px solid #2a2a3a;border-radius:16px;overflow:hidden;z-index:10;box-shadow:0 20px 60px rgba(0,0,0,0.8)}
+.phone-notch{background:#0a0a14;height:26px;display:flex;align-items:center;justify-content:center}
+.phone-notch-pill{width:80px;height:10px;background:#000;border-radius:5px}
+.phone-status{background:#1a1a28;padding:4px 14px;display:flex;justify-content:space-between;align-items:center}
+.phone-status-text{font-size:5px;color:#888;letter-spacing:1px}
+.phone-screen-title{background:#1a1a28;padding:10px 14px;border-bottom:1px solid #222;font-size:8px;color:var(--white);letter-spacing:1px}
+.contact-list{display:flex;flex-direction:column}
+.contact-item{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid #1a1a28;cursor:pointer;transition:all 0.12s;position:relative}
+.contact-item:hover,.contact-item:active{background:rgba(255,255,255,0.04)}
+.contact-avatar-wrap{width:54px;height:54px;flex-shrink:0;border:2px solid;overflow:hidden;image-rendering:pixelated}
+.contact-avatar-wrap.berry-border{border-color:rgba(255,100,150,0.5)}
+.contact-avatar-wrap.rita-border{border-color:rgba(46,204,113,0.5)}
+.contact-avatar-wrap.tea-border{border-color:rgba(240,128,48,0.5)}
+.contact-info{flex:1}
+.contact-name{font-size:7px;color:var(--white);margin-bottom:4px}
+.contact-preview{font-size:5px;color:#666;line-height:1.6}
+.contact-badge{width:8px;height:8px;border-radius:50%;position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.contact-badge.berry{background:var(--berry-bright);box-shadow:0 0 6px var(--berry-bright)}
+.contact-badge.rita{background:var(--rita-bright);box-shadow:0 0 6px var(--rita-bright)}
+.contact-badge.tea{background:var(--tea-bright);box-shadow:0 0 6px var(--tea-bright)}
+
+/* MIRROR */
+#scene-mirror{background:linear-gradient(180deg,#0e0518 0%,#06030e 100%)}
+.mirror-frame{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:220px;height:320px;border:4px solid var(--gold);box-shadow:0 0 30px rgba(201,168,76,0.2),inset 0 0 40px rgba(201,168,76,0.05);z-index:10;overflow:hidden}
+.mirror-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,0.05) 0%,rgba(0,0,0,0.8) 100%)}
+
+/* MAP */
+#scene-map{background:#060a0e}
+.map-bg{position:absolute;inset:0;background:radial-gradient(circle at 25% 30%,rgba(14,122,60,0.06) 0%,transparent 40%),radial-gradient(circle at 75% 60%,rgba(192,24,90,0.06) 0%,transparent 40%),radial-gradient(circle at 50% 80%,rgba(176,90,0,0.06) 0%,transparent 40%),linear-gradient(180deg,#060a0e 0%,#080610 100%)}
+.map-locations{position:absolute;top:100px;left:16px;right:16px;display:flex;flex-direction:column;gap:12px;z-index:20}
+.map-loc{border:2px solid;padding:16px;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden;background:rgba(8,6,10,0.8)}
+.map-loc::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.2s}
+.map-loc:hover::before,.map-loc:active::before{opacity:1}
+.map-loc.berry{border-color:var(--berry)}.map-loc.berry::before{background:rgba(192,24,90,0.08)}.map-loc.berry:hover{border-color:var(--berry-bright);box-shadow:0 0 20px rgba(192,24,90,0.3)}
+.map-loc.rita{border-color:var(--rita)}.map-loc.rita::before{background:rgba(14,122,60,0.08)}.map-loc.rita:hover{border-color:var(--rita-bright);box-shadow:0 0 20px rgba(14,122,60,0.3)}
+.map-loc.tea{border-color:var(--tea)}.map-loc.tea::before{background:rgba(176,90,0,0.08)}.map-loc.tea:hover{border-color:var(--tea-bright);box-shadow:0 0 20px rgba(176,90,0,0.3)}
+.map-loc-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.map-loc-icon{font-size:20px}
+.map-loc-name{font-size:9px;letter-spacing:1px}
+.map-loc.berry .map-loc-name{color:var(--berry-bright)}.map-loc.rita .map-loc-name{color:var(--rita-bright)}.map-loc.tea .map-loc-name{color:var(--tea-bright)}
+.map-loc-desc{font-size:6px;color:#888;line-height:1.8;letter-spacing:0.5px}
+
+/* RESULT */
+#scene-result{justify-content:flex-start;overflow-y:auto}
+.result-bg{position:absolute;inset:0;transition:background 0.6s ease}
+.result-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 0 40px}
+.result-hero{width:100%;height:370px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.result-bottle-canvas{z-index:2;animation:floatBottle 3s ease-in-out infinite;image-rendering:pixelated}
+@keyframes floatBottle{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.result-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.result-ring{position:absolute;border-radius:50%;border:1px solid;animation:ringPulse 3s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:0.4}50%{transform:scale(1.05);opacity:0.2}}
+.result-label{font-size:7px;color:var(--gold-dark);letter-spacing:3px;margin-bottom:4px;text-align:center}
+.result-flavor-name{font-family:var(--serif);font-size:34px;font-weight:900;font-style:italic;letter-spacing:3px;margin-bottom:4px;text-align:center;padding:0 16px}
+.result-tagline{font-size:7px;letter-spacing:3px;margin-bottom:20px;text-align:center;opacity:0.8}
+.result-desc{line-height:1.7;color:var(--cream);text-align:center;padding:0 28px;margin-bottom:22px;font-family:var(--serif);font-style:italic;font-size:13px}
+.result-vibe-box{width:calc(100% - 32px);border:2px solid;padding:16px;margin:0 16px 20px;display:flex;flex-direction:column;gap:9px}
+.vibe-row{display:flex;align-items:center;gap:10px;font-size:6px;color:var(--cream);letter-spacing:1px}
+.vibe-icon{font-size:14px}
+.result-btns{display:flex;flex-direction:column;gap:10px;width:calc(100% - 32px);margin:0 16px}
+.result-btn{font-family:var(--pixel);font-size:8px;padding:14px;border:2px solid;background:transparent;cursor:pointer;letter-spacing:1px;transition:all 0.12s;text-align:center}
+.result-btn.primary{color:var(--black)}.result-btn.secondary{color:var(--cream)}
+.result-btn:active{transform:scale(0.98)}
+.result-legal{font-size:5px;color:var(--gold-dark);text-align:center;padding:16px 24px 0;line-height:2}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);font-family:var(--pixel);font-size:7px;padding:10px 20px;display:none;z-index:999;white-space:nowrap;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="game-shell">
+
+<!-- AGE GATE -->
+<div class="scene active" id="scene-age">
+  <div class="age-content">
+    <div class="henny-crest">⚜️</div>
+    <div><div class="age-brand">HENNESSY</div><div class="age-brand-sub">VIBE CHECK</div></div>
+    <div class="age-divider"></div>
+    <div class="age-q">Are you 21 or older?</div>
+    <div class="age-btns">
+      <button class="age-btn" id="btn-yes">YES</button>
+      <button class="age-btn" id="btn-no">NO</button>
+    </div>
+    <div class="age-legal">By entering you confirm you are of legal drinking age. Please enjoy responsibly. © Hennessy 2024</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="scene" id="scene-intro">
+  <div class="intro-bg"></div>
+  <div class="intro-content">
+    <div style="font-size:9px;color:var(--gold-dark);letter-spacing:4px">✦ HENNESSY PRESENTS ✦</div>
+    <div class="intro-title">VIBE<br>CHECK</div>
+    <div class="intro-sub">WHAT'S YOUR NIGHT?<br>THE CHOICES TELL ALL.</div>
+    <div class="flavor-preview">
+      <div class="fp-item berry"><div class="fp-icon">🍓</div><div class="fp-label">BERRY</div></div>
+      <div class="fp-item rita"><div class="fp-icon">🍹</div><div class="fp-label">RITA</div></div>
+      <div class="fp-item tea"><div class="fp-icon">🍵</div><div class="fp-label">TEA</div></div>
+    </div>
+    <div style="font-size:7px;color:#555;line-height:2;text-align:center">4 CHOICES.<br>1 VIBE.<br>NO WRONG ANSWERS.</div>
+    <button class="start-btn" id="btn-start">START YOUR NIGHT ▶</button>
+  </div>
+</div>
+
+<!-- CLOSET -->
+<div class="scene" id="scene-closet">
+  <canvas id="canvas-closet" width="390" height="844" style="position:absolute;top:0;left:0;image-rendering:pixelated;"></canvas>
+  <div class="scene-header">
+    <div class="scene-title">01 — THE CLOSET</div>
+    <div class="progress-dots"><div class="pdot done"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div></div>
+  </div>
+  <div class="dialogue-box">
+    <canvas class="dialogue-avatar" id="av-closet" width="80" height="80"></canvas>
+    <div>
+      <div class="dialogue-name">YOU</div>
+      <div class="dialogue-text">ok bestie the gc is going OFF 🔥<br>what are we even wearing tho?<br>this fit is gonna set the whole tone.</div>
+    </div>
+    <div class="dialogue-tap">TAP A FIT ↓</div>
+  </div>
+  <div class="outfit-grid">
+    <div class="outfit-card" data-scores="berry:2,rita:0,tea:1" onclick="pickOutfit(this)">
+      <div class="outfit-emoji">👗</div>
+      <div class="outfit-label">SILK SLIP DRESS</div>
+      <div class="outfit-vibe" style="color:#ff91c1">it's giving main character</div>
+    </div>
+    <div class="outfit-card" data-scores="berry:0,rita:2,tea:1" onclick="pickOutfit(this)">
+      <div class="outfit-emoji">👙</div>
+      <div class="outfit-label">LINEN & SANDALS</div>
+      <div class="outfit-vibe" style="color:#7fffc4">easy breezy understood</div>
+    </div>
+    <div class="outfit-card" data-scores="berry:1,rita:0,tea:2" onclick="pickOutfit(this)">
+      <div class="outfit-emoji">🧥</div>
+      <div class="outfit-label">LEATHER JACKET</div>
+      <div class="outfit-vibe" style="color:#ffd080">lowkey drip no cap</div>
+    </div>
+    <div class="outfit-card" data-scores="berry:2,rita:1,tea:0" onclick="pickOutfit(this)">
+      <div class="outfit-emoji">🖤</div>
+      <div class="outfit-label">LBD & HEELS</div>
+      <div class="outfit-vibe" style="color:#ff91c1">ate and left no crumbs</div>
+    </div>
+    <div class="outfit-card" data-scores="berry:0,rita:1,tea:2" onclick="pickOutfit(this)">
+      <div class="outfit-emoji">🩳</div>
+      <div class="outfit-label">CARGO & CROP</div>
+      <div class="outfit-vibe" style="color:#ffd080">effortless that girl era</div>
+    </div>
+    <div class="outfit-card" data-scores="berry:1,rita:2,tea:0" onclick="pickOutfit(this)">
+      <div class="outfit-emoji">🌺</div>
+      <div class="outfit-label">FLORAL WRAP</div>
+      <div class="outfit-vibe" style="color:#7fffc4">hot girl summer coded</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE -->
+<div class="scene" id="scene-phone">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,#090912 0%,#0d0d1e 100%);"></div>
+  <div class="scene-header">
+    <div class="scene-title">02 — THE TEXT</div>
+    <div class="progress-dots"><div class="pdot done"></div><div class="pdot done"></div><div class="pdot"></div><div class="pdot"></div></div>
+  </div>
+  <div style="position:absolute;top:58px;left:0;right:0;z-index:5;font-size:6px;color:var(--gold-dark);letter-spacing:2px;text-align:center">who's coming out tonight?</div>
+  <div class="phone-frame">
+    <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+    <div class="phone-status"><div class="phone-status-text">Messages</div><div class="phone-status-text">9:47 PM</div></div>
+    <div class="phone-screen-title">📱 the girls are ready</div>
+    <div class="contact-list">
+      <div class="contact-item" onclick="pickContact('berry')" data-scores="berry:2,rita:0,tea:1">
+        <div class="contact-avatar-wrap berry-border"><canvas id="av-bianca" width="80" height="80"></canvas></div>
+        <div class="contact-info">
+          <div class="contact-name">Bianca 🔥</div>
+          <div class="contact-preview">"ok I found the most insane spot tonight pls say yes"</div>
+        </div>
+        <div class="contact-badge berry"></div>
+      </div>
+      <div class="contact-item" onclick="pickContact('rita')" data-scores="berry:0,rita:2,tea:1">
+        <div class="contact-avatar-wrap rita-border"><canvas id="av-marisol" width="80" height="80"></canvas></div>
+        <div class="contact-info">
+          <div class="contact-name">Marisol 🌊</div>
+          <div class="contact-preview">"beach vibes tonight?? bring whatever ur feeling 🌴"</div>
+        </div>
+        <div class="contact-badge rita"></div>
+      </div>
+      <div class="contact-item" onclick="pickContact('tea')" data-scores="berry:1,rita:0,tea:2">
+        <div class="contact-avatar-wrap tea-border"><canvas id="av-taylor" width="80" height="80"></canvas></div>
+        <div class="contact-info">
+          <div class="contact-name">Taylor 🎧</div>
+          <div class="contact-preview">"got us on the list. it's giving underground. trust."</div>
+        </div>
+        <div class="contact-badge tea"></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:5px;color:#333;letter-spacing:1px;z-index:10">tap to reply</div>
+</div>
+
+<!-- MIRROR -->
+<div class="scene" id="scene-mirror">
+  <div class="mirror-frame"><div class="mirror-inner">✨</div></div>
+  <div class="scene-header">
+    <div class="scene-title">03 — THE MIRROR</div>
+    <div class="progress-dots"><div class="pdot done"></div><div class="pdot done"></div><div class="pdot done"></div><div class="pdot"></div></div>
+  </div>
+  <div class="dialogue-box" style="bottom:220px">
+    <canvas class="dialogue-avatar" id="av-mirror" width="80" height="80"></canvas>
+    <div>
+      <div class="dialogue-name">YOU — MIRROR CHECK</div>
+      <div class="dialogue-text">ok periodt you look incredible 💅<br>but real talk — what's tonight<br><em>actually</em> about for you?</div>
+    </div>
+  </div>
+  <div class="choices-area">
+    <div class="choice-btn" onclick="pickMirror('berry')" data-scores="berry:2,rita:0,tea:1">making a statement. all eyes on me and that's the plan.</div>
+    <div class="choice-btn" onclick="pickMirror('rita')" data-scores="berry:0,rita:2,tea:1">vibing with my people. good energy only, no drama whatsoever.</div>
+    <div class="choice-btn" onclick="pickMirror('tea')" data-scores="berry:1,rita:0,tea:2">disappearing into the music. no posts. just pure presence.</div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="scene" id="scene-map">
+  <div class="map-bg"></div>
+  <div class="scene-header">
+    <div class="scene-title">04 — THE DESTINATION</div>
+    <div class="progress-dots"><div class="pdot done"></div><div class="pdot done"></div><div class="pdot done"></div><div class="pdot done"></div></div>
+  </div>
+  <div style="position:absolute;top:62px;left:0;right:0;text-align:center;font-size:7px;color:var(--gold-dark);letter-spacing:2px;z-index:10">where is the night taking you?</div>
+  <div class="map-locations">
+    <div class="map-loc berry" onclick="pickLocation('berry')" data-scores="berry:3,rita:0,tea:0">
+      <div class="map-loc-header"><div class="map-loc-icon">🌆</div><div class="map-loc-name">ROOFTOP BAR</div></div>
+      <div class="map-loc-desc">City skyline, candlelit tables. The playlist hits different up here. Dress code: effortlessly elevated. This is your stage, bestie.</div>
+    </div>
+    <div class="map-loc rita" onclick="pickLocation('rita')" data-scores="berry:0,rita:3,tea:0">
+      <div class="map-loc-header"><div class="map-loc-icon">🏖️</div><div class="map-loc-name">BEACH PARTY</div></div>
+      <div class="map-loc-desc">Salt air. Fire pits. Waves as the bass drop. No guest list — everyone's welcome, no one's checking the time.</div>
+    </div>
+    <div class="map-loc tea" onclick="pickLocation('tea')" data-scores="berry:0,rita:0,tea:3">
+      <div class="map-loc-header"><div class="map-loc-icon">🎧</div><div class="map-loc-name">UNDERGROUND CLUB</div></div>
+      <div class="map-loc-desc">No velvet rope. No cameras. A dark room, a deep cut setlist, people who actually know. Not everyone can find it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="scene" id="scene-result">
+  <div class="result-bg" id="result-bg"></div>
+  <div class="result-content">
+    <div class="result-hero" id="result-hero">
+      <div class="result-rings" id="result-rings"></div>
+      <canvas id="result-bottle-canvas" class="result-bottle-canvas" width="160" height="320" style="image-rendering:pixelated;"></canvas>
+    </div>
+    <div class="result-label">YOUR VIBE IS</div>
+    <div class="result-flavor-name" id="result-name">—</div>
+    <div class="result-tagline" id="result-tagline">—</div>
+    <div class="result-desc" id="result-desc">—</div>
+    <div class="result-vibe-box" id="result-vibe-box">
+      <div class="vibe-row"><span class="vibe-icon">📍</span><span id="rv-loc">—</span></div>
+      <div class="vibe-row"><span class="vibe-icon">🎶</span><span id="rv-music">—</span></div>
+      <div class="vibe-row"><span class="vibe-icon">🥃</span><span id="rv-serve">—</span></div>
+      <div class="vibe-row"><span class="vibe-icon">👯</span><span id="rv-crew">—</span></div>
+    </div>
+    <div class="result-btns">
+      <button class="result-btn primary" id="btn-share">⚜ SHARE YOUR VIBE ⚜</button>
+      <button class="result-btn secondary" id="btn-replay" onclick="replayGame()">↺ PLAY AGAIN</button>
+    </div>
+    <div class="result-legal">DRINK RESPONSIBLY · 21+ ONLY · HENNESSY © 2024</div>
+  </div>
+</div>
+
+</div><!-- end game-shell -->
+<div class="toast" id="toast">LINK COPIED! SHARE YOUR VIBE 🥃</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────
+const scores = { berry:0, rita:0, tea:0 };
+
+// ═══════════════════════════════════════════════════════════════
+// BRATZ-STYLE PORTRAITS — SVG injected into canvas via Image
+// All faces: huge almond eyes, tiny dot nose, small smirk, big hair
+// ═══════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════
+// BRATZ-STYLE PORTRAITS — direct canvas drawing, no image loading
+// ═══════════════════════════════════════════════════════════════
+function drawBratzPortrait(canvas, p) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = W * 0.5;
+  const s = (v) => v * W / 160; // scale to canvas size
+
+  // ── BACKGROUND ──
+  const bg = ctx.createRadialGradient(cx, s(50), s(10), cx, s(80), s(110));
+  bg.addColorStop(0, p.bgLight || p.bg); bg.addColorStop(1, p.bg);
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // bg glow blob
+  ctx.fillStyle = p.top; ctx.globalAlpha = 0.18;
+  ctx.beginPath(); ctx.ellipse(cx, s(110), s(70), s(55), 0, 0, Math.PI*2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // ── SHOULDERS ──
+  ctx.fillStyle = p.top;
+  ctx.beginPath();
+  ctx.moveTo(0, H); ctx.lineTo(0, s(128));
+  ctx.quadraticCurveTo(s(40), s(112), s(68), s(108));
+  ctx.lineTo(s(92), s(108));
+  ctx.quadraticCurveTo(s(120), s(112), W, s(128));
+  ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+
+  // ── NECK ──
+  ctx.fillStyle = p.skin;
+  ctx.beginPath();
+  ctx.moveTo(s(68), s(106)); ctx.quadraticCurveTo(s(72), s(116), s(74), s(122));
+  ctx.lineTo(s(86), s(122)); ctx.quadraticCurveTo(s(88), s(116), s(92), s(106));
+  ctx.closePath(); ctx.fill();
+
+  // ── HAIR BACK ──
+  ctx.fillStyle = p.hair;
+  if (p.hairStyle === 'puff') {
+    ctx.beginPath(); ctx.ellipse(cx, s(36), s(52), s(50), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s(52), s(46), s(22), s(24), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s(108), s(46), s(22), s(24), 0, 0, Math.PI*2); ctx.fill();
+  } else if (p.hairStyle === 'locs') {
+    ctx.beginPath(); ctx.ellipse(cx, s(40), s(48), s(46), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s(34), s(50)); ctx.quadraticCurveTo(s(28), s(80), s(32), s(130)); ctx.lineTo(s(46), s(130)); ctx.quadraticCurveTo(s(44), s(82), s(48), s(58)); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s(126), s(50)); ctx.quadraticCurveTo(s(132), s(80), s(128), s(130)); ctx.lineTo(s(114), s(130)); ctx.quadraticCurveTo(s(116), s(82), s(112), s(58)); ctx.closePath(); ctx.fill();
+  } else {
+    // long straight
+    ctx.beginPath(); ctx.ellipse(cx, s(44), s(48), s(44), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s(34), s(46)); ctx.quadraticCurveTo(s(26), s(82), s(30), s(135)); ctx.lineTo(s(50), s(135)); ctx.quadraticCurveTo(s(46), s(84), s(50), s(54)); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s(126), s(46)); ctx.quadraticCurveTo(s(134), s(82), s(130), s(135)); ctx.lineTo(s(110), s(135)); ctx.quadraticCurveTo(s(114), s(84), s(110), s(54)); ctx.closePath(); ctx.fill();
+  }
+
+  // ── HEAD ──
+  ctx.fillStyle = p.skin;
+  ctx.beginPath(); ctx.ellipse(cx, s(76), s(46), s(48), 0, 0, Math.PI*2); ctx.fill();
+  // jaw shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.12)';
+  ctx.beginPath(); ctx.ellipse(cx, s(116), s(28), s(9), 0, 0, Math.PI); ctx.fill();
+  // cheek warmth
+  ctx.fillStyle = p.blush; ctx.globalAlpha = 0.22;
+  ctx.beginPath(); ctx.ellipse(s(44), s(86), s(14), s(10), 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(s(116), s(86), s(14), s(10), 0, 0, Math.PI*2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // ── HAIR FRONT ──
+  ctx.fillStyle = p.hair;
+  if (p.hairStyle === 'puff') {
+    ctx.beginPath(); ctx.ellipse(cx, s(24), s(48), s(28), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s(54), s(32), s(20), s(22), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s(106), s(32), s(20), s(22), 0, 0, Math.PI*2); ctx.fill();
+  } else if (p.hairStyle === 'locs') {
+    ctx.beginPath(); ctx.ellipse(cx, s(26), s(46), s(28), 0, 0, Math.PI*2); ctx.fill();
+    // individual locs
+    ctx.strokeStyle = p.hair; ctx.lineWidth = s(5); ctx.lineCap = 'round';
+    [[s(52),s(28),s(48),s(82)],[s(60),s(26),s(58),s(84)],[s(68),s(25),s(68),s(82)],
+     [s(92),s(25),s(92),s(82)],[s(100),s(26),s(102),s(84)],[s(108),s(28),s(112),s(82)]
+    ].forEach(([x1,y1,x2,y2]) => { ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
+    // gold beads
+    ctx.fillStyle = p.accent; ctx.lineWidth = 1;
+    [[s(56),s(68)],[s(64),s(72)],[s(104),s(70)]].forEach(([x,y]) => {
+      ctx.beginPath(); ctx.arc(x, y, s(3), 0, Math.PI*2); ctx.fill();
+    });
+  } else {
+    // long front — curtain bangs
+    ctx.beginPath(); ctx.ellipse(cx, s(26), s(44), s(26), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s(72), s(32)); ctx.quadraticCurveTo(s(64), s(44), s(66), s(54)); ctx.lineTo(s(72), s(52)); ctx.quadraticCurveTo(s(72), s(42), s(78), s(34)); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s(88), s(32)); ctx.quadraticCurveTo(s(96), s(44), s(94), s(54)); ctx.lineTo(s(88), s(52)); ctx.quadraticCurveTo(s(88), s(42), s(82), s(34)); ctx.closePath(); ctx.fill();
+  }
+  // hair shine
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.beginPath(); ctx.ellipse(s(64), s(22), s(16), s(8), -0.3, 0, Math.PI*2); ctx.fill();
+
+  // ── EYEBROWS ──
+  ctx.strokeStyle = p.browColor; ctx.lineWidth = s(2.2); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(s(42), s(62)); ctx.quadraticCurveTo(s(54), s(55), s(66), s(59)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(s(94), s(59)); ctx.quadraticCurveTo(s(106), s(55), s(118), s(62)); ctx.stroke();
+
+  // ── EYESHADOW ──
+  ctx.strokeStyle = p.eyeshadow; ctx.lineWidth = s(7); ctx.lineCap = 'round'; ctx.globalAlpha = 0.4;
+  ctx.beginPath(); ctx.moveTo(s(40), s(72)); ctx.quadraticCurveTo(s(55), s(63), s(70), s(72)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(s(90), s(72)); ctx.quadraticCurveTo(s(105), s(63), s(120), s(72)); ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // ── EYE WHITES ──
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.moveTo(s(40), s(74));
+  ctx.bezierCurveTo(s(46), s(63), s(64), s(63), s(70), s(74));
+  ctx.bezierCurveTo(s(64), s(83), s(46), s(83), s(40), s(74));
+  ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(s(90), s(74));
+  ctx.bezierCurveTo(s(96), s(63), s(114), s(63), s(120), s(74));
+  ctx.bezierCurveTo(s(114), s(83), s(96), s(83), s(90), s(74));
+  ctx.closePath(); ctx.fill();
+
+  // ── IRIS ──
+  const irg1 = ctx.createRadialGradient(s(53), s(71), 0, s(55), s(74), s(9));
+  irg1.addColorStop(0, p.irisLight || p.iris); irg1.addColorStop(1, p.irisDark || p.iris);
+  ctx.fillStyle = irg1;
+  ctx.beginPath(); ctx.ellipse(s(55), s(74), s(9), s(9.5), 0, 0, Math.PI*2); ctx.fill();
+  const irg2 = ctx.createRadialGradient(s(103), s(71), 0, s(105), s(74), s(9));
+  irg2.addColorStop(0, p.irisLight || p.iris); irg2.addColorStop(1, p.irisDark || p.iris);
+  ctx.fillStyle = irg2;
+  ctx.beginPath(); ctx.ellipse(s(105), s(74), s(9), s(9.5), 0, 0, Math.PI*2); ctx.fill();
+
+  // ── PUPIL ──
+  ctx.fillStyle = '#050010';
+  ctx.beginPath(); ctx.ellipse(s(55), s(75), s(5), s(5.5), 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(s(105), s(75), s(5), s(5.5), 0, 0, Math.PI*2); ctx.fill();
+
+  // ── CATCHLIGHTS ──
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  ctx.beginPath(); ctx.ellipse(s(51), s(70), s(3), s(2.5), 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(s(101), s(70), s(3), s(2.5), 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.beginPath(); ctx.arc(s(59), s(77), s(1.5), 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(s(109), s(77), s(1.5), 0, Math.PI*2); ctx.fill();
+
+  // ── EYELINER + FLICK ──
+  ctx.strokeStyle = '#04000e'; ctx.lineWidth = s(2.5); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(s(40),s(74)); ctx.bezierCurveTo(s(46),s(63),s(64),s(63),s(70),s(74)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(s(90),s(74)); ctx.bezierCurveTo(s(96),s(63),s(114),s(63),s(120),s(74)); ctx.stroke();
+  ctx.lineWidth = s(2); 
+  ctx.beginPath(); ctx.moveTo(s(40),s(74)); ctx.lineTo(s(35),s(69)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(s(120),s(74)); ctx.lineTo(s(125),s(69)); ctx.stroke();
+
+  // ── LASHES (4 per eye, short) ──
+  ctx.strokeStyle = '#030010'; ctx.lineWidth = s(1.8);
+  [[s(43),s(71),s(40),s(65)],[s(50),s(67),s(48),s(61)],[s(57),s(65),s(56),s(59)],[s(64),s(67),s(64),s(61)]].forEach(([x1,y1,x2,y2])=>{ ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
+  [[s(96),s(67),s(96),s(61)],[s(103),s(65),s(104),s(59)],[s(110),s(67),s(112),s(61)],[s(117),s(71),s(120),s(65)]].forEach(([x1,y1,x2,y2])=>{ ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
+
+  // ── NOSE — 2 tiny dots ──
+  ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  ctx.beginPath(); ctx.ellipse(s(74), s(94), s(2.5), s(2), 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(s(86), s(94), s(2.5), s(2), 0, 0, Math.PI*2); ctx.fill();
+
+  // ── LIPS ──
+  ctx.fillStyle = p.lipDark || p.lip;
+  ctx.beginPath(); ctx.moveTo(s(64),s(104)); ctx.quadraticCurveTo(s(72),s(99),s(80),s(101)); ctx.quadraticCurveTo(s(88),s(99),s(96),s(104)); ctx.quadraticCurveTo(s(80),s(107),s(64),s(104)); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = p.lip;
+  ctx.beginPath(); ctx.moveTo(s(64),s(105)); ctx.quadraticCurveTo(s(70),s(113),s(80),s(115)); ctx.quadraticCurveTo(s(90),s(113),s(96),s(105)); ctx.quadraticCurveTo(s(80),s(108),s(64),s(105)); ctx.closePath(); ctx.fill();
+  // gloss
+  ctx.fillStyle = 'rgba(255,255,255,0.40)';
+  ctx.beginPath(); ctx.ellipse(s(77), s(110), s(7), s(2.5), -0.05, 0, Math.PI*2); ctx.fill();
+
+  // ── EARRINGS ──
+  if (p.earring === 'hoop') {
+    ctx.strokeStyle = '#c9a84c'; ctx.lineWidth = s(2.2);
+    ctx.beginPath(); ctx.arc(s(34), s(84), s(5), 0.3, Math.PI*1.7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s(126), s(84), s(5), -0.7, Math.PI*0.7); ctx.stroke();
+    ctx.fillStyle = p.accent;
+    ctx.beginPath(); ctx.arc(s(34), s(92), s(5), 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s(126), s(92), s(5), 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.beginPath(); ctx.ellipse(s(33), s(91), s(2), s(1.5), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s(125), s(91), s(2), s(1.5), 0, 0, Math.PI*2); ctx.fill();
+  } else if (p.earring === 'stud') {
+    ctx.fillStyle = p.accent;
+    ctx.beginPath(); ctx.arc(s(34), s(86), s(4.5), 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s(126), s(86), s(4.5), 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.beginPath(); ctx.ellipse(s(33), s(85), s(1.8), s(1.4), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s(125), s(85), s(1.8), s(1.4), 0, 0, Math.PI*2); ctx.fill();
+  } else { // drop
+    ctx.fillStyle = p.accent;
+    ctx.beginPath(); ctx.arc(s(34), s(82), s(3.5), 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = p.accent; ctx.strokeStyle = p.accent; ctx.lineWidth = s(1);
+    ctx.beginPath(); ctx.roundRect(s(31.5), s(85), s(5), s(8), s(2)); ctx.fill();
+    ctx.beginPath(); ctx.arc(s(126), s(82), s(3.5), 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(s(123.5), s(85), s(5), s(8), s(2)); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.beginPath(); ctx.ellipse(s(33.5), s(82), s(1.5), s(1.2), 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s(125.5), s(82), s(1.5), s(1.2), 0, 0, Math.PI*2); ctx.fill();
+  }
+
+  // ── FOREHEAD HIGHLIGHT ──
+  ctx.fillStyle = 'rgba(255,255,255,0.11)';
+  ctx.beginPath(); ctx.ellipse(s(70), s(52), s(18), s(10), -0.2, 0, Math.PI*2); ctx.fill();
+}
+
+function drawFacePortrait(canvas) {
+  drawBratzPortrait(canvas, {
+    skin:'#f2b98a', hair:'#1a0808', hairStyle:'long-dark',
+    browColor:'#1a0404', iris:'#4a20a0', irisLight:'#8844dd', irisDark:'#2a0870',
+    eyeshadow:'#cc1060', lip:'#e8185a', lipDark:'#aa0040',
+    blush:'#ff9988', accent:'#ff91c1', earring:'hoop',
+    bg:'#1a0028', bgLight:'#3a004a', top:'#c0185a',
+  });
+}
+
+function drawFriend(canvas, P) { drawBratzPortrait(canvas, P); }
+
+const FRIENDS = {
+  bianca: {
+    skin:'#f2b98a', hair:'#180606', hairStyle:'long-dark', browColor:'#180404',
+    iris:'#1a8040', irisLight:'#30c060', irisDark:'#0a5020',
+    eyeshadow:'#c0185a', lip:'#e8185a', lipDark:'#aa0040',
+    blush:'#ff9988', accent:'#ff91c1', earring:'hoop',
+    bg:'#1a0028', bgLight:'#3a0040', top:'#c0185a',
+  },
+  marisol: {
+    skin:'#c07840', hair:'#1a1000', hairStyle:'puff', browColor:'#100800',
+    iris:'#3a8020', irisLight:'#60c040', irisDark:'#206010',
+    eyeshadow:'#2ecc71', lip:'#30b860', lipDark:'#108040',
+    blush:'#e09070', accent:'#7fffc4', earring:'stud',
+    bg:'#001a08', bgLight:'#003018', top:'#0e7a3c',
+  },
+  taylor: {
+    skin:'#7a4020', hair:'#0c0800', hairStyle:'locs', browColor:'#0c0600',
+    iris:'#a05800', irisLight:'#c87820', irisDark:'#602800',
+    eyeshadow:'#f08030', lip:'#c86020', lipDark:'#904010',
+    blush:'#c07050', accent:'#ffd080', earring:'drop',
+    bg:'#100800', bgLight:'#1e1000', top:'#4a2800',
+  },
+};
+
+function drawHennessyBottle(canvas, flavor) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Flavor splatter palettes — color only, bottle stays traditional
+  const splatterPalettes = {
+    berry: ['#ff4d94','#c0185a','#ff91c1','#ff1493','#ff6699','#cc0066'],
+    rita:  ['#2ecc71','#0e7a3c','#7fffc4','#00cc66','#1aff88','#006644'],
+    tea:   ['#f08030','#b05a00','#ffd080','#e06000','#ffaa44','#884400'],
+  };
+  const splatColors = splatterPalettes[flavor];
+
+  // Subtle ambient glow (tinted by flavor, soft)
+  const glowColor = { berry:'rgba(192,24,90,0.18)', rita:'rgba(14,122,60,0.18)', tea:'rgba(176,90,0,0.18)' }[flavor];
+  const glow = ctx.createRadialGradient(W/2, H*0.6, 10, W/2, H*0.6, 100);
+  glow.addColorStop(0, glowColor); glow.addColorStop(1,'transparent');
+  ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
+
+  const cx = W/2;
+
+  // ════ BOTTLE PATH (reusable clip) ════
+  function bottlePath() {
+    ctx.beginPath();
+    ctx.moveTo(28, H-8);
+    // base
+    ctx.lineTo(132, H-8);
+    // right side up
+    ctx.lineTo(130, H-30);
+    ctx.quadraticCurveTo(134, H*0.545, 112, H*0.445);
+    // right shoulder
+    ctx.quadraticCurveTo(105, H*0.395, 96, H*0.36);
+    ctx.lineTo(90, H*0.315);
+    // right neck taper
+    ctx.quadraticCurveTo(89, H*0.29, 88, H*0.205);
+    ctx.lineTo(88, H*0.105);
+    // top of neck
+    ctx.lineTo(72, H*0.105);
+    ctx.lineTo(72, H*0.205);
+    // left neck
+    ctx.quadraticCurveTo(71, H*0.29, 70, H*0.315);
+    ctx.lineTo(64, H*0.36);
+    // left shoulder
+    ctx.quadraticCurveTo(55, H*0.395, 48, H*0.445);
+    ctx.quadraticCurveTo(26, H*0.545, 30, H-30);
+    ctx.closePath();
+  }
+
+  // ── 1. GLASS BODY (traditional dark amber cognac glass) ──
+  bottlePath();
+  // Deep glass gradient — dark green-brown like real VS bottle glass
+  const glassG = ctx.createLinearGradient(28,0,132,0);
+  glassG.addColorStop(0,   '#0e1a10');
+  glassG.addColorStop(0.12,'#162a18');
+  glassG.addColorStop(0.28,'#1e3820');
+  glassG.addColorStop(0.50,'#243e24');
+  glassG.addColorStop(0.72,'#1e3820');
+  glassG.addColorStop(0.88,'#162a18');
+  glassG.addColorStop(1,   '#0e1a10');
+  ctx.fillStyle = glassG; ctx.fill();
+
+  // Glass edge highlight
+  ctx.strokeStyle = 'rgba(60,100,60,0.7)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // ── 2. LIQUID FILL (amber cognac inside) ──
+  ctx.save();
+  bottlePath();
+  ctx.clip();
+
+  // Cognac amber liquid
+  const liqG = ctx.createLinearGradient(30,0,130,0);
+  liqG.addColorStop(0,   '#3a1800');
+  liqG.addColorStop(0.15,'#6b3010');
+  liqG.addColorStop(0.35,'#9a5520');
+  liqG.addColorStop(0.55,'#b86828');
+  liqG.addColorStop(0.72,'#9a5520');
+  liqG.addColorStop(0.88,'#6b3010');
+  liqG.addColorStop(1,   '#3a1800');
+  ctx.fillStyle = liqG;
+  // Fill just the liquid area (bottle body, not neck)
+  ctx.fillRect(30, H*0.32, 100, H*0.65);
+
+  // Liquid surface shimmer
+  ctx.fillStyle = 'rgba(200,140,60,0.12)';
+  ctx.fillRect(48, H*0.32, 64, H*0.64);
+
+  // Internal caustic light
+  ctx.fillStyle = 'rgba(255,200,100,0.06)';
+  ctx.beginPath(); ctx.ellipse(cx, H*0.6, 22, 60, 0, 0, Math.PI*2); ctx.fill();
+
+  ctx.restore();
+
+  // ── 3. PAINT SPLATTER (flavor color) — layered over bottle ──
+  ctx.save();
+  bottlePath();
+  ctx.clip(); // splatter stays inside bottle silhouette
+
+  // Seed-based pseudo-random for consistent splatter
+  const flavorSeeds = { berry:42, rita:137, tea:91 };
+  let seed = flavorSeeds[flavor];
+  function seededRand() {
+    seed = (seed * 1664525 + 1013904223) & 0xffffffff;
+    return (seed >>> 0) / 0xffffffff;
+  }
+
+  // Draw ~18 paint blobs of varying size and opacity
+  const numBlobs = 18;
+  for (let i = 0; i < numBlobs; i++) {
+    const bx = 32 + seededRand() * 96;
+    const by = H * (0.25 + seededRand() * 0.65);
+    const rx = 4 + seededRand() * 22;
+    const ry = 3 + seededRand() * 14;
+    const rot = seededRand() * Math.PI;
+    const alpha = 0.55 + seededRand() * 0.40;
+    const colIdx = Math.floor(seededRand() * splatColors.length);
+
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = splatColors[colIdx];
+    ctx.beginPath();
+    ctx.ellipse(bx, by, rx, ry, rot, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Some blobs have drips
+    if (seededRand() > 0.55) {
+      const dripLen = 8 + seededRand() * 30;
+      const dripW = 2 + seededRand() * 5;
+      ctx.globalAlpha = alpha * 0.75;
+      ctx.beginPath();
+      ctx.moveTo(bx - dripW/2, by + ry);
+      ctx.quadraticCurveTo(bx + seededRand()*6 - 3, by + ry + dripLen*0.5, bx - dripW/4, by + ry + dripLen);
+      ctx.lineTo(bx + dripW/2, by + ry + dripLen);
+      ctx.quadraticCurveTo(bx + dripW, by + ry + dripLen*0.5, bx + dripW/2, by + ry);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Tiny splatter dots around each blob
+    for (let j = 0; j < 4; j++) {
+      const dx = bx + (seededRand()-0.5)*rx*3.5;
+      const dy = by + (seededRand()-0.5)*ry*3.5;
+      const dr = 1 + seededRand() * 3.5;
+      ctx.globalAlpha = alpha * 0.6;
+      ctx.fillStyle = splatColors[Math.floor(seededRand() * splatColors.length)];
+      ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI*2); ctx.fill();
+    }
+  }
+
+  // A couple of thick streaks / brush strokes
+  ctx.globalAlpha = 0.35;
+  ctx.strokeStyle = splatColors[0];
+  ctx.lineWidth = 6; ctx.lineCap = 'round';
+  seed += 77;
+  ctx.beginPath();
+  ctx.moveTo(35 + seededRand()*20, H*0.38 + seededRand()*30);
+  ctx.bezierCurveTo(
+    55 + seededRand()*30, H*0.42 + seededRand()*20,
+    75 + seededRand()*30, H*0.48 + seededRand()*20,
+    90 + seededRand()*30, H*0.55 + seededRand()*30
+  );
+  ctx.stroke();
+  ctx.strokeStyle = splatColors[2 % splatColors.length];
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(50 + seededRand()*20, H*0.60 + seededRand()*20);
+  ctx.bezierCurveTo(
+    70 + seededRand()*15, H*0.65,
+    60 + seededRand()*20, H*0.70,
+    80 + seededRand()*25, H*0.75 + seededRand()*10
+  );
+  ctx.stroke();
+
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  // ── 4. GLASS REFLECTIONS (on top of splatter for depth) ──
+  // Left edge shine strip
+  ctx.fillStyle = 'rgba(180,220,180,0.12)';
+  ctx.beginPath();
+  ctx.moveTo(34, H*0.44); ctx.quadraticCurveTo(31, H*0.62, 33, H-22);
+  ctx.lineTo(42, H-22); ctx.quadraticCurveTo(40, H*0.62, 41, H*0.44);
+  ctx.closePath(); ctx.fill();
+
+  // Right subtle shine
+  ctx.fillStyle = 'rgba(180,220,180,0.06)';
+  ctx.beginPath();
+  ctx.moveTo(118, H*0.46); ctx.quadraticCurveTo(122, H*0.62, 120, H-24);
+  ctx.lineTo(126, H-24); ctx.quadraticCurveTo(128, H*0.62, 126, H*0.46);
+  ctx.closePath(); ctx.fill();
+
+  // Bottom glass base reflection
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  ctx.fillRect(32, H-20, 96, 10);
+
+  // ── 5. LABEL (cream/ivory, traditional Hennessy styling) ──
+  const lx=36, ly=H*0.49, lw=W-72, lh=H*0.295;
+
+  // Label drop shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(lx+2,ly+2,lw,lh);
+
+  // Label background — aged ivory
+  const lblBg = ctx.createLinearGradient(lx,ly,lx,ly+lh);
+  lblBg.addColorStop(0,'#f8f0dc'); lblBg.addColorStop(0.5,'#ede0c0'); lblBg.addColorStop(1,'#e8d8b0');
+  ctx.fillStyle = lblBg; ctx.fillRect(lx,ly,lw,lh);
+
+  // Label border — gold double line
+  ctx.strokeStyle = '#8a6a1a'; ctx.lineWidth = 1.5; ctx.strokeRect(lx+2,ly+2,lw-4,lh-4);
+  ctx.strokeStyle = '#c9a84c'; ctx.lineWidth = 0.5; ctx.strokeRect(lx+5,ly+5,lw-10,lh-10);
+
+  // Decorative border corners
+  ctx.fillStyle = '#8a6a1a'; ctx.font='6px serif'; ctx.textAlign='center';
+  [[lx+5,ly+7],[lx+lw-5,ly+7],[lx+5,ly+lh-3],[lx+lw-5,ly+lh-3]].forEach(([x,y])=>ctx.fillText('✦',x,y));
+
+  // Brand name — "Hennessy" in dark serif
+  ctx.fillStyle = '#1a1208'; ctx.font="bold 9px 'Playfair Display',serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('Hennessy', cx, ly+lh*0.25);
+
+  // Underline
+  ctx.strokeStyle='#8a6a1a'; ctx.lineWidth=0.5;
+  ctx.beginPath(); ctx.moveTo(lx+10, ly+lh*0.36); ctx.lineTo(lx+lw-10, ly+lh*0.36); ctx.stroke();
+
+  // "VERY SPECIAL"
+  ctx.fillStyle='#3a2808'; ctx.font="5.5px 'Press Start 2P',monospace";
+  ctx.fillText('VERY SPECIAL', cx, ly+lh*0.46);
+
+  // Flavor name — in flavor color, prominent
+  const flavorLabel = { berry:'BERRY', rita:'RITA', tea:'TEA' }[flavor];
+  const flavorColor = { berry:'#c0185a', rita:'#0e7a3c', tea:'#b05a00' }[flavor];
+  ctx.fillStyle = flavorColor;
+  ctx.font = "bold 7px 'Press Start 2P',monospace";
+  ctx.fillText(flavorLabel, cx, ly+lh*0.62);
+
+  // COGNAC line
+  ctx.fillStyle='#5a3a10'; ctx.font="4.5px 'Press Start 2P',monospace";
+  ctx.fillText('COGNAC', cx, ly+lh*0.75);
+
+  // Bottom flourish
+  ctx.fillStyle='#8a6a1a'; ctx.font='7px serif';
+  ctx.fillText('— 1765 —', cx, ly+lh*0.88);
+
+  // ── 6. NECK (dark glass, traditional cross-hatch) ──
+  const neckG = ctx.createLinearGradient(72,0,88,0);
+  neckG.addColorStop(0,'#0e1a10'); neckG.addColorStop(0.3,'#182a18');
+  neckG.addColorStop(0.6,'#1e3420'); neckG.addColorStop(1,'#0e1a10');
+  ctx.fillStyle = neckG; ctx.fillRect(73,H*0.10,15,H*0.20);
+
+  // Cross-hatch emboss on neck (traditional Hennessy VS texture)
+  ctx.save();
+  ctx.beginPath(); ctx.rect(73,H*0.10,15,H*0.20); ctx.clip();
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 0.5;
+  for(let i=0;i<12;i++){ ctx.beginPath(); ctx.moveTo(73,H*0.10+i*5); ctx.lineTo(88,H*0.10+i*5); ctx.stroke(); }
+  for(let i=0;i<5;i++){ ctx.beginPath(); ctx.moveTo(73+i*3,H*0.10); ctx.lineTo(73+i*3,H*0.30); ctx.stroke(); }
+  ctx.restore();
+
+  // Neck right edge highlight
+  ctx.fillStyle='rgba(100,160,100,0.15)'; ctx.fillRect(85,H*0.105,3,H*0.195);
+
+  // ── 7. GOLD WAX CAP (iconic Hennessy gold) ──
+  const capG2 = ctx.createLinearGradient(72,0,88,0);
+  capG2.addColorStop(0, '#7a5a10');
+  capG2.addColorStop(0.2,'#b08020');
+  capG2.addColorStop(0.45,'#f0d060');
+  capG2.addColorStop(0.65,'#c9a840');
+  capG2.addColorStop(0.85,'#b08020');
+  capG2.addColorStop(1,  '#7a5a10');
+  ctx.fillStyle = capG2;
+  ctx.beginPath();
+  ctx.moveTo(74, H*0.02); ctx.lineTo(86, H*0.02);
+  ctx.lineTo(88, H*0.105); ctx.lineTo(72, H*0.105);
+  ctx.closePath(); ctx.fill();
+
+  // Cap texture lines
+  ctx.strokeStyle='rgba(0,0,0,0.18)'; ctx.lineWidth=0.5;
+  for(let i=0;i<5;i++){ ctx.beginPath(); ctx.moveTo(74,H*0.03+i*4.5); ctx.lineTo(86,H*0.03+i*4.5); ctx.stroke(); }
+  ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.lineWidth=0.8;
+  ctx.beginPath(); ctx.moveTo(74,H*0.05); ctx.lineTo(86,H*0.05); ctx.stroke();
+
+  // Signature script on neck
+  ctx.save(); ctx.translate(80, H*0.19); ctx.rotate(-0.15);
+  ctx.fillStyle='rgba(200,220,200,0.4)'; ctx.font='italic 5px Georgia,serif'; ctx.textAlign='center';
+  ctx.fillText('Hennessy',0,0); ctx.restore();
+
+  // ── 8. SEAL MEDALLION ──
+  // Shadow
+  ctx.fillStyle='rgba(0,0,0,0.35)';
+  ctx.beginPath(); ctx.ellipse(cx+1,H*0.46+1,14,14,0,0,Math.PI*2); ctx.fill();
+  // Dark background
+  ctx.beginPath(); ctx.arc(cx,H*0.46,13,0,Math.PI*2);
+  ctx.fillStyle='#0a0a0a'; ctx.fill();
+  ctx.strokeStyle='#c9a84c'; ctx.lineWidth=1.5; ctx.stroke();
+  // Inner ring
+  ctx.strokeStyle='rgba(201,168,76,0.5)'; ctx.lineWidth=0.5;
+  ctx.beginPath(); ctx.arc(cx,H*0.46,10,0,Math.PI*2); ctx.stroke();
+  // Arm/bras seal icon (simplified)
+  ctx.fillStyle='#c9a84c'; ctx.font='8px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('⚜',cx,H*0.459);
+  ctx.fillStyle='rgba(201,168,76,0.8)'; ctx.font="2.5px 'Press Start 2P',monospace";
+  ctx.fillText('1765',cx,H*0.471);
+}
+
+// ─── Y2K CLOSET ───────────────────────────────────────────────
+function drawY2KCloset() {
+  const canvas = document.getElementById('canvas-closet');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Walls: deep purple Y2K gradient
+  const wall = ctx.createLinearGradient(0,0,W,H);
+  wall.addColorStop(0,'#18003a'); wall.addColorStop(0.5,'#2d0055'); wall.addColorStop(1,'#0e001e');
+  ctx.fillStyle=wall; ctx.fillRect(0,0,W,H);
+
+  // Holographic shimmer
+  const shimmer = ctx.createRadialGradient(W*0.4,H*0.25,0,W*0.4,H*0.25,W*0.85);
+  shimmer.addColorStop(0,'rgba(200,100,255,0.1)'); shimmer.addColorStop(0.4,'rgba(100,200,255,0.05)'); shimmer.addColorStop(1,'transparent');
+  ctx.fillStyle=shimmer; ctx.fillRect(0,0,W,H);
+
+  // Wall stars (Y2K ✦)
+  ctx.fillStyle='rgba(255,200,255,0.18)'; ctx.font='10px serif'; ctx.textAlign='center';
+  [[30,80],[80,42],[160,90],[220,55],[305,68],[355,38],[55,160],[185,145],[320,115],[375,155]].forEach(([x,y])=>ctx.fillText('✦',x,y));
+
+  // Iridescent checkerboard floor (perspective)
+  const floorY = H - 232;
+  for(let row=0;row<10;row++) {
+    for(let col=0;col<14;col++) {
+      const isLight=(row+col)%2===0;
+      const scl=1+row*0.14;
+      const tW=38*scl, tH=18+row*3.5;
+      const ox=(W-14*tW)/2+col*tW, oy=floorY+row*tH;
+      if(isLight){
+        const g=ctx.createLinearGradient(ox,oy,ox+tW,oy+tH);
+        g.addColorStop(0,'rgba(255,180,255,0.28)'); g.addColorStop(0.5,'rgba(180,255,240,0.18)'); g.addColorStop(1,'rgba(255,180,255,0.28)');
+        ctx.fillStyle=g;
+      } else { ctx.fillStyle='rgba(16,0,36,0.72)'; }
+      ctx.fillRect(ox|0,oy|0,tW|0,tH|0);
+      if(isLight){ctx.strokeStyle='rgba(255,140,255,0.18)';ctx.lineWidth=0.5;ctx.strokeRect(ox|0,oy|0,tW|0,tH|0);}
+    }
+  }
+  // Horizon glow
+  const horz=ctx.createLinearGradient(0,floorY-20,0,floorY+50);
+  horz.addColorStop(0,'transparent'); horz.addColorStop(0.5,'rgba(180,80,255,0.14)'); horz.addColorStop(1,'transparent');
+  ctx.fillStyle=horz; ctx.fillRect(0,floorY-20,W,70);
+
+  // ── Left wardrobe (chrome/acrylic, Y2K) ──
+  const lW=90,lH=Math.round(H*0.53),lX=0,lY=58;
+  const lG=ctx.createLinearGradient(lX,0,lX+lW,0);
+  lG.addColorStop(0,'#0e0022'); lG.addColorStop(0.5,'#200048'); lG.addColorStop(1,'#0a0018');
+  ctx.fillStyle=lG; ctx.fillRect(lX,lY,lW,lH);
+  const chrm=ctx.createLinearGradient(lX,0,lX+lW,0);
+  chrm.addColorStop(0,'#666'); chrm.addColorStop(0.3,'#fff'); chrm.addColorStop(0.7,'#ccc'); chrm.addColorStop(1,'#555');
+  ctx.strokeStyle=chrm; ctx.lineWidth=2; ctx.strokeRect(lX+1,lY+1,lW-2,lH-2);
+  const holo=ctx.createLinearGradient(lX,lY,lX,lY+lH);
+  holo.addColorStop(0,'rgba(255,100,255,0.09)'); holo.addColorStop(0.4,'rgba(100,255,255,0.06)'); holo.addColorStop(0.7,'rgba(255,255,100,0.05)'); holo.addColorStop(1,'rgba(100,100,255,0.09)');
+  ctx.fillStyle=holo; ctx.fillRect(lX+5,lY+5,lW-10,lH-10);
+  // Handle
+  ctx.fillStyle='#c0c0c0'; ctx.beginPath(); ctx.roundRect(lX+lW-13,lY+lH/2-16,8,32,4); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.fillRect(lX+lW-11,lY+lH/2-10,4,4);
+  // Clothes
+  const lC=[{x:8,y:lY+22,c:'#ff91c1',w:14,h:30},{x:26,y:lY+18,c:'#c9a84c',w:14,h:24},{x:44,y:lY+24,c:'#7fffc4',w:14,h:28},{x:62,y:lY+20,c:'#ff4d94',w:14,h:26}];
+  lC.forEach(cl=>{
+    ctx.strokeStyle='#aaa';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(cl.x+7,cl.y-4);ctx.lineTo(cl.x+7,cl.y);ctx.stroke();
+    ctx.beginPath();ctx.arc(cl.x+7,cl.y-4,3,0,Math.PI);ctx.stroke();
+    ctx.fillStyle=cl.c; ctx.fillRect(cl.x,cl.y,cl.w,cl.h);
+    ctx.fillStyle='rgba(255,255,255,0.16)'; ctx.fillRect(cl.x+2,cl.y+2,3,cl.h-4);
+    ctx.strokeStyle='rgba(255,255,255,0.09)'; ctx.lineWidth=0.5; ctx.strokeRect(cl.x,cl.y,cl.w,cl.h);
+  });
+
+  // ── Right wardrobe ──
+  const rX=W-lW,rG=ctx.createLinearGradient(rX,0,rX+lW,0);
+  rG.addColorStop(0,'#0a0018'); rG.addColorStop(0.5,'#200048'); rG.addColorStop(1,'#0e0022');
+  ctx.fillStyle=rG; ctx.fillRect(rX,lY,lW,lH);
+  ctx.strokeStyle=chrm; ctx.lineWidth=2; ctx.strokeRect(rX+1,lY+1,lW-2,lH-2);
+  ctx.fillStyle=holo; ctx.fillRect(rX+5,lY+5,lW-10,lH-10);
+  ctx.fillStyle='#c0c0c0'; ctx.beginPath(); ctx.roundRect(rX+5,lY+lH/2-16,8,32,4); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.fillRect(rX+7,lY+lH/2-10,4,4);
+  const rC=[{x:rX+8,y:lY+20,c:'#ffd080',w:14,h:28},{x:rX+26,y:lY+22,c:'#0e7a3c',w:14,h:24},{x:rX+44,y:lY+18,c:'#b05a00',w:14,h:30},{x:rX+62,y:lY+22,c:'#c0185a',w:13,h:26}];
+  rC.forEach(cl=>{
+    ctx.strokeStyle='#aaa';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(cl.x+7,cl.y-4);ctx.lineTo(cl.x+7,cl.y);ctx.stroke();
+    ctx.beginPath();ctx.arc(cl.x+7,cl.y-4,3,0,Math.PI);ctx.stroke();
+    ctx.fillStyle=cl.c; ctx.fillRect(cl.x,cl.y,cl.w,cl.h);
+    ctx.fillStyle='rgba(255,255,255,0.16)'; ctx.fillRect(cl.x+2,cl.y+2,3,cl.h-4);
+    ctx.strokeStyle='rgba(255,255,255,0.09)'; ctx.lineWidth=0.5; ctx.strokeRect(cl.x,cl.y,cl.w,cl.h);
+  });
+
+  // ── Chrome vanity mirror ──
+  const mX=W/2-58,mY=54,mW=116,mH=162;
+  ctx.fillStyle='rgba(0,0,0,0.4)'; ctx.fillRect(mX+5,mY+5,mW,mH);
+  ctx.fillStyle='#06001a'; ctx.fillRect(mX,mY,mW,mH);
+  const mf=ctx.createLinearGradient(mX,0,mX+mW,0);
+  mf.addColorStop(0,'#444'); mf.addColorStop(0.2,'#ddd'); mf.addColorStop(0.5,'#fff'); mf.addColorStop(0.8,'#ccc'); mf.addColorStop(1,'#555');
+  ctx.strokeStyle=mf; ctx.lineWidth=4; ctx.strokeRect(mX,mY,mW,mH);
+  // Corner stars
+  ctx.fillStyle='rgba(255,210,255,0.6)'; ctx.font='11px serif'; ctx.textAlign='center';
+  ctx.fillText('⭐',mX+14,mY+14); ctx.fillText('⭐',mX+mW-14,mY+14);
+  // Mirror shimmer
+  const ms=ctx.createLinearGradient(mX,mY,mX+mW,mY+mH);
+  ms.addColorStop(0,'rgba(200,100,255,0.07)'); ms.addColorStop(0.5,'rgba(100,200,255,0.05)'); ms.addColorStop(1,'rgba(255,100,200,0.07)');
+  ctx.fillStyle=ms; ctx.fillRect(mX+2,mY+2,mW-4,mH-4);
+  // Shine strip
+  ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.fillRect(mX+6,mY+6,10,mH-12);
+
+  // Vanity bulbs
+  const bClr=['#ffdd00','#ff91c1','#7fffc4','#ff91c1','#ffdd00','#aaddff','#ff91c1'];
+  for(let i=0;i<7;i++){
+    const bx=mX-4+i*(mW+8)/6;
+    ctx.fillStyle='#888'; ctx.fillRect(bx-2,mY-12,4,10);
+    const bg=ctx.createRadialGradient(bx,mY-14,0,bx,mY-14,10);
+    bg.addColorStop(0,bClr[i]+'cc'); bg.addColorStop(1,'transparent');
+    ctx.fillStyle=bg; ctx.fillRect(bx-10,mY-24,20,20);
+    ctx.fillStyle=bClr[i]; ctx.beginPath(); ctx.arc(bx,mY-14,5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(bx-1,mY-15,2,0,Math.PI*2); ctx.fill();
+  }
+
+  // ── Vanity table (acrylic chrome) ──
+  const vtY=mY+mH;
+  const vtG=ctx.createLinearGradient(0,vtY,0,vtY+26);
+  vtG.addColorStop(0,'#2a0050'); vtG.addColorStop(1,'#150030');
+  ctx.fillStyle=vtG; ctx.fillRect(mX-22,vtY,mW+44,26);
+  ctx.strokeStyle=mf; ctx.lineWidth=1; ctx.strokeRect(mX-22,vtY,mW+44,26);
+
+  // Perfume bottles (Berry, Rita, Tea)
+  [{x:mX+6,c:'#c0185a',h:22,l:'B'},{x:mX+26,c:'#0e7a3c',h:17,l:'R'},{x:mX+46,c:'#b05a00',h:20,l:'T'}].forEach(p=>{
+    ctx.fillStyle=p.c; ctx.fillRect(p.x,vtY+25-p.h,14,p.h);
+    ctx.fillStyle='#c9a84c'; ctx.fillRect(p.x+4,vtY+25-p.h-5,6,6);
+    ctx.fillStyle='rgba(255,255,255,0.2)'; ctx.fillRect(p.x+2,vtY+25-p.h+2,3,p.h-4);
+    ctx.fillStyle='rgba(255,255,255,0.6)'; ctx.font='4px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(p.l,p.x+7,vtY+23);
+  });
+  // Lipstick, compact
+  ctx.fillStyle='#ff4d94'; ctx.fillRect(mX+72,vtY+4,4,20);
+  ctx.fillStyle='#ff91c1'; ctx.fillRect(mX+70,vtY+3,8,5);
+  ctx.fillStyle='#c9a84c'; ctx.fillRect(mX+82,vtY+6,18,14);
+  ctx.fillStyle='rgba(255,255,255,0.15)'; ctx.fillRect(mX+84,vtY+8,4,10);
+
+  // Butterfly clips
+  ctx.font='14px serif'; ctx.textAlign='center';
+  [[118,58],[252,78],[348,96],[148,172],[290,50]].forEach(([x,y])=>ctx.fillText('🦋',x,y));
+
+  // Fairy lights across top
+  for(let i=0;i<22;i++){
+    const lx=8+i*(W-16)/21;
+    const lClr=['#ff91c1','#ffdd00','#7fffc4','#aaddff'];
+    const lc=lClr[i%4];
+    const lg=ctx.createRadialGradient(lx,26,0,lx,26,9);
+    lg.addColorStop(0,lc+'ee'); lg.addColorStop(1,'transparent');
+    ctx.fillStyle=lg; ctx.fillRect(lx-9,17,18,18);
+    ctx.fillStyle=lc; ctx.beginPath(); ctx.arc(lx,26,3,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.arc(lx-1,25,1.2,0,Math.PI*2); ctx.fill();
+    if(i<21){ctx.strokeStyle='rgba(255,255,255,0.18)';ctx.lineWidth=0.5;ctx.beginPath();ctx.moveTo(lx+3,26);ctx.lineTo(lx+(W-16)/21-3,26);ctx.stroke();}
+  }
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function addScores(el) {
+  (el.dataset.scores||'').split(',').forEach(pair=>{
+    const [f,p]=pair.split(':'); if(f&&p) scores[f]=(scores[f]||0)+parseInt(p);
+  });
+}
+function getWinner() {
+  let max=-1,w='berry';
+  Object.entries(scores).forEach(([k,v])=>{if(v>max){max=v;w=k;}});
+  return w;
+}
+
+document.getElementById('btn-yes').onclick = () => goTo('scene-intro');
+document.getElementById('btn-no').onclick = () => {
+  document.getElementById('scene-age').innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:20px;background:#08060a"><div style="font-size:32px">⚜️</div><div style="font-family:'Playfair Display',serif;font-size:18px;color:#c9a84c;letter-spacing:3px;text-align:center">COME BACK<br>WHEN YOU'RE READY.</div><div style="font-size:6px;color:#7a5f1a;letter-spacing:2px">DRINK RESPONSIBLY · 21+ ONLY</div></div>`;
+};
+document.getElementById('btn-start').onclick = () => goTo('scene-closet');
+
+function pickOutfit(el) {
+  addScores(el);
+  el.style.borderColor='rgba(255,200,255,0.9)';
+  el.style.background='linear-gradient(135deg,rgba(100,0,160,0.92) 0%,rgba(160,0,200,0.96) 100%)';
+  setTimeout(()=>goTo('scene-phone'), 320);
+}
+function pickContact(flavor) {
+  const el=document.querySelector(`[onclick="pickContact('${flavor}')"]`);
+  addScores(el); el.style.background='rgba(255,255,255,0.06)';
+  setTimeout(()=>goTo('scene-mirror'),300);
+}
+function pickMirror(flavor) {
+  const el=document.querySelector(`[onclick="pickMirror('${flavor}')"]`);
+  addScores(el); setTimeout(()=>goTo('scene-map'),220);
+}
+function pickLocation(flavor) {
+  const el=document.querySelector(`[onclick="pickLocation('${flavor}')"]`);
+  addScores(el); setTimeout(()=>showResult(),320);
+}
+
+// ─── RESULTS DATA ─────────────────────────────────────────────
+const RESULTS = {
+  berry: { name:'HENNY BERRY', tagline:'THE NIGHT IS YOURS', desc:'"You don\'t blend in. You set the tone. The rooftop is your stage, and tonight everyone\'s watching. It\'s giving main character — no notes whatsoever."', bg:'radial-gradient(ellipse at 50% 30%,rgba(192,24,90,0.32) 0%,rgba(26,0,16,1) 60%)', color:'#c0185a', bright:'#ff4d94', glow:'#ff91c1', vibe:{ loc:'Rooftop Bar — City skyline, candlelight', music:'R&B slow burns & hypnotic pop', serve:'Henny Berry, ice sphere, gold rim', crew:'Bianca + the inner circle' } },
+  rita:  { name:'HENNY RITA',  tagline:'RIDE THE WAVE',      desc:'"The night has no plan and that\'s exactly the plan. Salt air, good people, a drink that hits different. You understood the assignment — it\'s giving pure freedom."', bg:'radial-gradient(ellipse at 50% 30%,rgba(14,122,60,0.32) 0%,rgba(0,26,10,1) 60%)', color:'#0e7a3c', bright:'#2ecc71', glow:'#7fffc4', vibe:{ loc:'Beach Party — Waves, fire pits, stars', music:'Afrobeats, dancehall & island vibes', serve:'Henny Rita, salt rim, lime squeeze', crew:'Marisol + whoever shows up (all welcome)' } },
+  tea:   { name:'HENNY TEA',   tagline:'THE REAL ONES KNOW', desc:'"No flash. No filter. Just you, the music, and a dark room that gets it. Low-key coded, high-key elite. Not everyone finds this vibe — but you\'re built different."', bg:'radial-gradient(ellipse at 50% 30%,rgba(176,90,0,0.32) 0%,rgba(18,8,0,1) 60%)', color:'#b05a00', bright:'#f08030', glow:'#ffd080', vibe:{ loc:'Underground Club — Dark room, deep cuts', music:'House, amapiano & techno til sunrise', serve:'Henny Tea, warm mug, star anise', crew:'Taylor + the crew who doesn\'t need to post it' } },
+};
+
+function showResult() {
+  const winner=getWinner(), R=RESULTS[winner];
+  document.getElementById('result-bg').style.background=R.bg;
+  document.getElementById('result-name').textContent=R.name;
+  document.getElementById('result-name').style.color=R.bright;
+  document.getElementById('result-tagline').textContent=R.tagline;
+  document.getElementById('result-tagline').style.color=R.glow;
+  document.getElementById('result-desc').textContent=R.desc;
+  document.getElementById('rv-loc').textContent=R.vibe.loc;
+  document.getElementById('rv-music').textContent=R.vibe.music;
+  document.getElementById('rv-serve').textContent=R.vibe.serve;
+  document.getElementById('rv-crew').textContent=R.vibe.crew;
+  document.getElementById('result-vibe-box').style.borderColor=R.color;
+
+  drawHennessyBottle(document.getElementById('result-bottle-canvas'), winner);
+
+  const rings=document.getElementById('result-rings');
+  rings.innerHTML='';
+  [100,160,220,280].forEach((sz,i)=>{
+    const r=document.createElement('div'); r.className='result-ring';
+    r.style.cssText=`width:${sz}px;height:${sz}px;border-color:${R.color};animation-delay:${i*0.4}s`;
+    rings.appendChild(r);
+  });
+
+  const sb=document.getElementById('btn-share');
+  sb.style.borderColor=R.bright; sb.style.background=R.bright; sb.style.color='#08060a';
+  sb.onclick=()=>shareResult(winner,R);
+  document.getElementById('btn-replay').style.borderColor=R.color;
+  goTo('scene-result');
+}
+
+function shareResult(flavor, R) {
+  const url=`${location.origin}${location.pathname}?vibe=${flavor}`;
+  const text=`I got ${R.name} 🥃\n"${R.tagline}"\n\nWhat's your Hennessy vibe tonight? ${url}\n\n21+ only. Drink responsibly.`;
+  if(navigator.share) navigator.share({title:'HENNESSY VIBE CHECK',text,url}).catch(()=>copyFallback(url));
+  else copyFallback(url);
+}
+function copyFallback(url){
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(showToast).catch(()=>legacyCopy(url));
+  else legacyCopy(url);
+}
+function legacyCopy(url){const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast();}
+function showToast(){const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
+function replayGame(){scores.berry=0;scores.rita=0;scores.tea=0;goTo('scene-intro');}
+
+// ─── INIT ─────────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  drawFacePortrait(document.getElementById('av-closet'));
+  drawFacePortrait(document.getElementById('av-mirror'));
+  drawFriend(document.getElementById('av-bianca'), FRIENDS.bianca);
+  drawFriend(document.getElementById('av-marisol'), FRIENDS.marisol);
+  drawFriend(document.getElementById('av-taylor'), FRIENDS.taylor);
+  drawY2KCloset();
+});
+
+// URL param — shared score banner
+(function(){
+  const p=new URLSearchParams(location.search), vibe=p.get('vibe');
+  if(vibe&&RESULTS[vibe]){
+    const R=RESULTS[vibe], b=document.createElement('div');
+    b.style.cssText=`font-size:6px;color:${R.bright};border:1px solid ${R.color};padding:8px 12px;letter-spacing:1px;text-align:center;max-width:280px;line-height:1.8;margin-bottom:-6px`;
+    b.textContent=`A FRIEND GOT ${R.name}! CAN YOU MATCH THEM?`;
+    document.querySelector('.age-content').insertBefore(b,document.querySelector('.age-q'));
+  }
+})();
+</script>
+</body>
+</html>
